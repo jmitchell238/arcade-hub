@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.058"
+    "appVersion": "1.1.059"
   },
   "games": [
     {
@@ -394,6 +394,26 @@
       "featured": false,
       "repo": "dress-up-mermaid",
       "version": "1.0.015"
+    },
+    {
+      "id": "leafguard",
+      "title": "Leafguard",
+      "subtitle": "Place friends \u00b7 pop the gloops",
+      "description": "Friendly garden animals guard their treehouse from wobbly fruit-jelly gloops sneaking in for the honey and jam. Place a squirrel, porcupine, bear, penguin or bee beside the winding path, watch them pop gloops into confetti, and spend seeds on upgrades. Gentle tower defense for young players \u2014 no ads, no purchases, nothing scary.",
+      "url": "https://jmitchell238.github.io/leafguard/",
+      "cover": "art/covers/leafguard.jpg",
+      "featuredDesktop": "art/featured/leafguard-desktop.jpg",
+      "featuredMobile": "art/featured/leafguard-mobile.jpg",
+      "accent": "#7cb342",
+      "tags": [
+        "Kids",
+        "Strategy",
+        "Tower Defense"
+      ],
+      "featured": false,
+      "rotate": true,
+      "repo": "leafguard",
+      "version": "0.1.0"
     }
   ]
 }
