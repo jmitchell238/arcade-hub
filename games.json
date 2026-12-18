@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.059"
+    "appVersion": "1.1.060"
   },
   "games": [
     {
@@ -413,7 +413,7 @@
       "featured": false,
       "rotate": true,
       "repo": "leafguard",
-      "version": "0.1.0"
+      "version": "0.2.014"
     }
   ]
 }

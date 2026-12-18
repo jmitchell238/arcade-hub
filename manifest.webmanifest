@@ -3,7 +3,7 @@
   "short_name": "ArcadeHub",
   "description": "Launch all of your games from one installable arcade home screen.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#070b16",
