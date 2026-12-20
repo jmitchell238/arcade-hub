@@ -280,11 +280,16 @@
     _saveRecent(game.id);
     renderRecent();
     toast(`Launching ${game.title}…`);
+    // Tell the game it was opened from the hub, so it can show a back button.
+    const launchUrl = (() => {
+      try { const u = new URL(game.url); u.searchParams.set('from', 'hub'); return u.href; }
+      catch { return game.url; }
+    })();
     setTimeout(() => {
       if (newTab) {
-        window.open(game.url, '_blank', 'noopener');
+        window.open(launchUrl, '_blank', 'noopener');
       } else {
-        window.location.href = game.url;
+        window.location.href = launchUrl;
       }
     }, 180);
     return true;
