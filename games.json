@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.061"
+    "appVersion": "1.1.062"
   },
   "games": [
     {
@@ -25,6 +25,26 @@
       "rotate": true,
       "repo": "leafguard",
       "version": "0.2.022"
+    },
+    {
+      "id": "sprout-and-spark",
+      "title": "Sprout & Spark",
+      "subtitle": "Tap to merge \u00b7 hatch \u00b7 grow",
+      "description": "Hatch cute fire, water, earth and air creatures from eggs, then tap two that match to merge them into something bigger. Mix elements to find surprise creatures, fill your picture book, and send your team into friendly board battles. Made for little ones who can't read yet \u2014 no ads, no purchases, no timers.",
+      "url": "https://jmitchell238.github.io/sprout-and-spark/",
+      "cover": "art/covers/sprout-and-spark.jpg",
+      "featuredDesktop": "art/featured/sprout-and-spark-desktop.jpg",
+      "featuredMobile": "art/featured/sprout-and-spark-mobile.jpg",
+      "accent": "#ff9a3c",
+      "tags": [
+        "Kids",
+        "Merge",
+        "Creatures"
+      ],
+      "featured": false,
+      "rotate": true,
+      "repo": "sprout-and-spark",
+      "version": "0.0.021"
     },
     {
       "id": "blockbound",
