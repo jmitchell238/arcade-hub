@@ -1,7 +1,7 @@
 {
   "database": "dolt",
-  "jsonl_export": "issues.jsonl",
   "backend": "dolt",
-  "dolt_mode": "server",
-  "dolt_database": "beads_arcade"
+  "dolt_mode": "embedded",
+  "dolt_database": "arcade",
+  "project_id": "4d8e7e7a-1628-4776-b17d-bef87cb00a4f"
 }
