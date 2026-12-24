@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.065"
+    "appVersion": "1.1.066"
   },
   "games": [
     {
@@ -48,11 +48,11 @@
     },
     {
       "id": "blockbound",
-      "title": "BlockBound",
+      "title": "BlockDen",
       "subtitle": "Mine \u00b7 build \u00b7 walk the world around",
       "description": "A 2D side-view sandbox inspired by The Blockheads. Dig through dirt and stone, craft tools at a workbench, place torches in caves, and dig down to magma. Walk far enough left or right and you\u2019ll loop all the way around the world. Sky above, fire below \u2014 build anything in between. Multi-world menu, seeds, difficulty modes, portrait & landscape.",
       "url": "https://jmitchell238.github.io/blockbound/",
-      "cover": "art/covers/blockbound.jpg",
+      "cover": "art/covers/blockden.jpg",
       "featuredDesktop": "art/featured/blockbound-desktop.jpg",
       "featuredMobile": "art/featured/blockbound-mobile.jpg",
       "accent": "#6fbf45",
@@ -64,7 +64,7 @@
       "featured": false,
       "rotate": true,
       "repo": "blockbound",
-      "version": "1.9.093",
+      "version": "1.9.178",
       "versionFile": "js/core/constants.js"
     },
     {

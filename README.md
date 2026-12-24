@@ -7,7 +7,7 @@ Play at https://jmitchell238.github.io/arcade-hub/
 ## Games
 
 - [VoidRush](https://jmitchell238.github.io/hole-game/)
-- [BlockBound](https://jmitchell238.github.io/blockbound/)
+- [BlockDen](https://jmitchell238.github.io/blockbound/)
 - [Orb Merge Run](https://jmitchell238.github.io/orb-merge-run/)
 - [Crowd Clash Runner](https://jmitchell238.github.io/crowd-runner/)
 - [Drop & Fuse](https://jmitchell238.github.io/drop-and-fuse/)

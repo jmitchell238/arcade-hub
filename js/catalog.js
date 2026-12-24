@@ -44,7 +44,7 @@ function versionProbeUrls(game) {
   let files = game && game.versionFile;
   if (typeof files === 'string' && files.trim()) files = [files.trim()];
   if (!Array.isArray(files) || !files.length) {
-    // config.js (legacy) · constants.js (BlockBound-style ESM modules)
+    // config.js (legacy) · constants.js (BlockDen-style ESM modules)
     files = ['js/config.js', 'js/config/index.js', 'js/core/constants.js', 'js/constants.js'];
   }
   return files.map(f => {
