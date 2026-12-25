@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.066"
+    "appVersion": "1.1.067"
   },
   "games": [
     {
@@ -434,6 +434,25 @@
       "featured": false,
       "repo": "dress-up-mermaid",
       "version": "1.0.015"
+    },
+    {
+      "id": "red-panda-adventure",
+      "title": "Red Panda Adventure",
+      "subtitle": "Walk · jump · sniff",
+      "description": "Play as a lost red panda exploring a meadow. Walk, jump, and sniff around. Early playable spike for iPad and desktop — no ads, no timers, nothing scary.",
+      "url": "https://jmitchell238.github.io/red-panda-adventure/",
+      "cover": "art/covers/red-panda-adventure.jpg",
+      "featuredDesktop": "art/featured/red-panda-adventure-desktop.jpg",
+      "featuredMobile": "art/featured/red-panda-adventure-mobile.jpg",
+      "accent": "#c9653a",
+      "tags": [
+        "Kids",
+        "Adventure",
+        "Casual"
+      ],
+      "featured": false,
+      "repo": "red-panda-adventure",
+      "version": "0.1.001"
     }
   ]
 }
