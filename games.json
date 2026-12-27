@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.068"
+    "appVersion": "1.1.069"
   },
   "games": [
     {
@@ -472,7 +472,7 @@
       "featured": false,
       "rotate": true,
       "repo": "antling-hollow",
-      "version": "0.1.000"
+      "version": "0.2.000"
     }
   ]
 }
