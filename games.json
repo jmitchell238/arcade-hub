@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.067"
+    "appVersion": "1.1.068"
   },
   "games": [
     {
@@ -453,6 +453,26 @@
       "featured": false,
       "repo": "red-panda-adventure",
       "version": "0.1.001"
+    },
+    {
+      "id": "antling-hollow",
+      "title": "Antling Hollow",
+      "subtitle": "Gather · hatch · dig deeper",
+      "description": "Run a little ant colony. Steer your scout, carry berries to the queen, tuck her eggs into the nursery and watch new helpers go to work. Dig open new rooms, shoo off a few bugs and reach the frost burrow. No ads, no purchases, nothing scary.",
+      "url": "https://jmitchell238.github.io/antling-hollow/",
+      "cover": "art/covers/antling-hollow.jpg",
+      "featuredDesktop": "art/featured/antling-hollow-desktop.jpg",
+      "featuredMobile": "art/featured/antling-hollow-mobile.jpg",
+      "accent": "#e8583c",
+      "tags": [
+        "Kids",
+        "Idle",
+        "Adventure"
+      ],
+      "featured": false,
+      "rotate": true,
+      "repo": "antling-hollow",
+      "version": "0.1.000"
     }
   ]
 }

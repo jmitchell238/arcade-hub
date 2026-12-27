@@ -1,6 +1,6 @@
 // Arcade Hub service worker — caches the launcher shell for instant/offline open.
 // Bump with HUB_VERSION / GAME_VERSION in js/config.js (MAJOR.MINOR.PATCH).
-const CACHE = 'arcade-hub-1.1.067';
+const CACHE = 'arcade-hub-1.1.068';
 
 const ASSETS = [
   './',
@@ -42,6 +42,7 @@ const ASSETS = [
   './art/covers/orb-merge-run.jpg',
   './art/covers/blockden.jpg',
   './art/covers/red-panda-adventure.jpg',
+  './art/covers/antling-hollow.jpg',
   './art/featured/blockbound-desktop.jpg',
   './art/featured/blockbound-mobile.jpg',
   './art/featured/voidrush-desktop.jpg',
@@ -88,6 +89,8 @@ const ASSETS = [
   './art/featured/sprout-and-spark-mobile.jpg',
   './art/featured/red-panda-adventure-desktop.jpg',
   './art/featured/red-panda-adventure-mobile.jpg',
+  './art/featured/antling-hollow-desktop.jpg',
+  './art/featured/antling-hollow-mobile.jpg',
 ];
 
 function precacheAll(cache) {
