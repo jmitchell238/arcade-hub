@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.069"
+    "appVersion": "1.1.070"
   },
   "games": [
     {
@@ -21,7 +21,7 @@
         "Strategy",
         "Tower Defense"
       ],
-      "featured": true,
+      "featured": false,
       "rotate": true,
       "repo": "leafguard",
       "version": "0.2.022"
@@ -68,6 +68,26 @@
       "versionFile": "js/core/constants.js"
     },
     {
+      "id": "antling-hollow",
+      "title": "Antling Hollow",
+      "subtitle": "Gather · hatch · dig deeper",
+      "description": "Run a little ant colony. Steer your scout, carry berries to the queen, tuck her eggs into the nursery and watch new helpers go to work. Dig open new rooms, shoo off a few bugs and reach the frost burrow. No ads, no purchases, nothing scary.",
+      "url": "https://jmitchell238.github.io/antling-hollow/",
+      "cover": "art/covers/antling-hollow.jpg",
+      "featuredDesktop": "art/featured/antling-hollow-desktop.jpg",
+      "featuredMobile": "art/featured/antling-hollow-mobile.jpg",
+      "accent": "#e8583c",
+      "tags": [
+        "Kids",
+        "Idle",
+        "Adventure"
+      ],
+      "featured": false,
+      "rotate": true,
+      "repo": "antling-hollow",
+      "version": "0.2.000"
+    },
+    {
       "id": "voidrush",
       "title": "VoidRush",
       "subtitle": "Swallow the whole map",
@@ -83,7 +103,6 @@
         "Arena"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "hole-game",
       "version": "2.43.018"
     },
@@ -103,7 +122,6 @@
         "Arcade"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "orb-merge-run",
       "version": "1.3.001"
     },
@@ -123,7 +141,6 @@
         "Arcade"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "crowd-runner",
       "version": "1.0.2"
     },
@@ -143,7 +160,6 @@
         "Casual"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "drop-and-fuse",
       "version": "1.1.002"
     },
@@ -163,7 +179,6 @@
         "Arcade"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "neon-autofire",
       "version": "1.3.002"
     },
@@ -183,7 +198,6 @@
         "Medieval"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "ironvale",
       "version": "2.2.002"
     },
@@ -203,7 +217,6 @@
         "Sort"
       ],
       "featured": false,
-      "rotate": true,
       "repo": "bottle-sort",
       "version": "1.2.002"
     },
@@ -453,26 +466,6 @@
       "featured": false,
       "repo": "red-panda-adventure",
       "version": "0.1.001"
-    },
-    {
-      "id": "antling-hollow",
-      "title": "Antling Hollow",
-      "subtitle": "Gather · hatch · dig deeper",
-      "description": "Run a little ant colony. Steer your scout, carry berries to the queen, tuck her eggs into the nursery and watch new helpers go to work. Dig open new rooms, shoo off a few bugs and reach the frost burrow. No ads, no purchases, nothing scary.",
-      "url": "https://jmitchell238.github.io/antling-hollow/",
-      "cover": "art/covers/antling-hollow.jpg",
-      "featuredDesktop": "art/featured/antling-hollow-desktop.jpg",
-      "featuredMobile": "art/featured/antling-hollow-mobile.jpg",
-      "accent": "#e8583c",
-      "tags": [
-        "Kids",
-        "Idle",
-        "Adventure"
-      ],
-      "featured": false,
-      "rotate": true,
-      "repo": "antling-hollow",
-      "version": "0.2.000"
     }
   ]
 }

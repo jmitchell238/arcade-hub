@@ -17,6 +17,8 @@
     gameGrid: $('#gameGrid'),
     gameCount: $('#gameCount'),
     filterBar: $('#filterBar'),
+    filterBtn: $('#filterBtn'),
+    filterLabel: $('#filterLabel'),
     emptyState: $('#emptyState'),
     recentSection: $('#recentSection'),
     recentRow: $('#recentRow'),
@@ -121,8 +123,15 @@
   function renderFilters() {
     const tags = _allTags();
     els.filterBar.innerHTML = tags.map(t =>
-      `<button type="button" class="filter-chip${t === activeFilter ? ' active' : ''}" data-filter="${_escapeHtml(t)}" role="tab" aria-selected="${t === activeFilter}">${_escapeHtml(t)}</button>`
+      `<button type="button" class="filter-chip${t === activeFilter ? ' active' : ''}" data-filter="${_escapeHtml(t)}" aria-pressed="${t === activeFilter}">${_escapeHtml(t)}</button>`
     ).join('');
+    els.filterLabel.textContent = activeFilter;
+    els.filterBtn.classList.toggle('filtering', activeFilter !== 'All');
+  }
+
+  function showFilterMenu(open) {
+    els.filterBar.classList.toggle('hidden', !open);
+    els.filterBtn.setAttribute('aria-expanded', String(open));
   }
 
   function renderFeatured() {
@@ -299,11 +308,19 @@
   function handleActivate(t, e) {
     if (!t || !t.closest) return false;
 
+    // The tag menu: its button opens and shuts it, and a tap anywhere else shuts it.
+    if (t.closest('#filterBtn')) {
+      showFilterMenu(els.filterBar.classList.contains('hidden'));
+      return true;
+    }
+    if (!els.filterBar.contains(t)) showFilterMenu(false);
+
     const chip = t.closest('[data-filter]');
     if (chip && els.filterBar.contains(chip)) {
       activeFilter = chip.dataset.filter;
       renderFilters();
       renderGrid();
+      showFilterMenu(false);
       return true;
     }
 
@@ -392,6 +409,7 @@
   }
 
   function onKey(e) {
+    if (e.key === 'Escape') showFilterMenu(false);
     if (e.key === 'Escape' && !els.sheet.classList.contains('hidden')) {
       closeSheet();
       return;

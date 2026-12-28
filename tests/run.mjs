@@ -250,7 +250,9 @@ section('games.json integrity');
 
   const featured = data.games.filter(g => g.featured);
   assert(featured.length <= 1, 'at most one featured game');
-  assert(data.games.some(g => g.rotate === true), 'at least one game is in the weekly rotation');
+  assertEq(data.games.filter(g => g.rotate === true).map(g => g.id).join(','),
+    'leafguard,sprout-and-spark,blockbound,antling-hollow', 'the four games in the weekly Featured rotation');
+  assertEq(featured.length, 0, 'no pinned game, so the rotation shows');
 }
 
 // -------------------- versioning --------------------
@@ -292,6 +294,7 @@ section('PWA shell + HTML');
   assert(html.includes('id="versionTag"'), 'versionTag element');
   assert(html.includes('id="versionLine"'), 'versionLine footer');
   assert(html.includes('id="gameGrid"'), 'game grid');
+  assert(html.includes('id="filterBtn"') && html.includes('class="filter-menu hidden"'), 'tags sit in a menu that starts shut');
   assert(html.includes('id="playBtn"'), 'play button in sheet');
   assert(html.includes('id="sheetVersion"'), 'sheet version element');
   assert(html.includes('apple-mobile-web-app-capable'), 'iOS PWA meta');

@@ -42,9 +42,16 @@
       <section class="section" aria-labelledby="libraryHeading">
         <div class="section-head">
           <h2 id="libraryHeading">Library</h2>
-          <span id="gameCount" class="muted"></span>
+          <div class="section-tools">
+            <span id="gameCount" class="muted"></span>
+            <div class="filter-wrap">
+              <button id="filterBtn" class="filter-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="filterBar">
+                <span aria-hidden="true">☰</span> <span id="filterLabel">All</span>
+              </button>
+              <div id="filterBar" class="filter-menu hidden" role="group" aria-label="Filter games"></div>
+            </div>
+          </div>
         </div>
-        <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter games"></div>
         <div id="gameGrid" class="game-grid" role="list"></div>
         <p id="emptyState" class="empty hidden">No games match this filter.</p>
       </section>
