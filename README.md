@@ -28,6 +28,7 @@ Play at https://jmitchell238.github.io/arcade-hub/
 - [Mermaid Dress-Up](https://jmitchell238.github.io/dress-up-mermaid/)
 - [Red Panda Adventure](https://jmitchell238.github.io/red-panda-adventure/)
 - [Buttonbrook](https://jmitchell238.github.io/buttonbrook/)
+- [Skyloam](https://jmitchell238.github.io/Skyloam/)
 
 Each game lives in its own repo and deploys to its own Pages site. The hub only links to them.
 

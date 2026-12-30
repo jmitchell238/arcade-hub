@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.071"
+    "appVersion": "1.1.072"
   },
   "games": [
     {
@@ -104,6 +104,25 @@
       ],
       "featured": false,
       "repo": "buttonbrook",
+      "version": "0.1.000"
+    },
+    {
+      "id": "skyloam",
+      "title": "Skyloam",
+      "subtitle": "Mine · build · fly over it",
+      "description": "A 3D block-building world with sixteen regions, villages, deep caves and islands in the sky. Craft tools, farm, trade and fight what comes out at night in Survival, pick Peaceful for a calm world, or fly and build freely in Creative. Runs best on newer phones, tablets and computers. No ads, no purchases.",
+      "url": "https://jmitchell238.github.io/Skyloam/",
+      "cover": "art/covers/skyloam.jpg",
+      "featuredDesktop": "art/featured/skyloam-desktop.jpg",
+      "featuredMobile": "art/featured/skyloam-mobile.jpg",
+      "accent": "#ffc24b",
+      "tags": [
+        "3D",
+        "Sandbox",
+        "Crafting"
+      ],
+      "featured": false,
+      "repo": "Skyloam",
       "version": "0.1.000"
     },
     {
