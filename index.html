@@ -108,6 +108,13 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
+  <script>(()=>{const k=new URLSearchParams(location.search).get('p');if(!k)return;
+const real=window.matchMedia.bind(window);
+window.matchMedia=q=>/standalone/.test(q)?{matches:k!=='tab',addEventListener(){}}:real(q);
+const brand=k==='maybe'?'Microsoft Edge':'Google Chrome';
+Object.defineProperty(navigator,'userAgentData',{value:{mobile:false,platform:'Windows',brands:[{brand:'Chromium'},{brand}]}});
+Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (Windows NT 10.0) Chrome/143.0'});
+Object.defineProperty(navigator,'storage',{value:{persisted:async()=>false,persist:async()=>k==='maybe'}});})()</script>
   <script src="js/config.js"></script>
   <script src="js/catalog.js"></script>
   <script src="js/saves.js"></script>
