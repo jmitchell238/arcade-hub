@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.072"
+    "appVersion": "1.1.073"
   },
   "games": [
     {
@@ -370,7 +370,7 @@
       ],
       "featured": false,
       "repo": "treasure-dig",
-      "version": "1.0.002"
+      "version": "1.1.000"
     },
     {
       "id": "shape-train",
@@ -427,7 +427,7 @@
       ],
       "featured": false,
       "repo": "number-caterpillar",
-      "version": "1.0.003"
+      "version": "1.1.000"
     },
     {
       "id": "letter-picnic",
