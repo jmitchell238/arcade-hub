@@ -370,6 +370,58 @@ section('catalog render smoke');
   assert(!safe.includes('<img'), 'escaped title not raw HTML');
 }
 
+// -------------------- warning about erased saves --------------------
+section('saved games warning');
+{
+  const s = require(path.join(root, 'js/saves.js'));
+  const nav = (brand, platform = 'Windows', mobile = false, ua = 'Mozilla/5.0 (Windows NT 10.0) Chrome/143.0 Safari/537.36') =>
+    ({ userAgent: ua, userAgentData: { mobile, platform, brands: [{ brand: 'Chromium' }, { brand }] } });
+  const chrome = s.saveBrowser(nav('Google Chrome'));
+  const edge = s.saveBrowser(nav('Microsoft Edge'));
+  const android = s.saveBrowser(nav('Google Chrome', 'Android', true, 'Mozilla/5.0 (Linux; Android 10; K) Chrome/143.0 Mobile Safari/537.36'));
+  const tablet = s.saveBrowser(nav('Google Chrome', 'Android', false));
+  const iphone = s.saveBrowser({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148 Safari/604.1' });
+  const firefox = s.saveBrowser({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; rv:145.0) Gecko/20100101 Firefox/145.0' });
+  const safari = s.saveBrowser({ userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.0 Safari/605.1.15' });
+  assertEq(chrome.name, 'chrome', 'knows Chrome');
+  assertEq(edge.name, 'edge', 'knows Edge');
+  assertEq(firefox.name, 'firefox', 'knows Firefox');
+  assert(chrome.computer && edge.computer && firefox.computer && safari.computer, 'computers');
+  assert(!android.computer && !tablet.computer && !iphone.computer, 'phones and tablets are not computers');
+
+  const facts = (browser, f = {}) =>
+    ({ browser, installed: false, fresh: false, kept: false, wasGranted: false, granted: null, ...f });
+  const warn = (browser, f) => s.saveWarning(facts(browser, f));
+  assertEq(warn(chrome, { installed: true, fresh: true, granted: false }), 'likely', 'Chrome app, wiped');
+  assertEq(warn(chrome, { installed: true, granted: false }), 'likely', 'Chrome app, before the first wipe');
+  assertEq(warn(chrome, { installed: true, kept: true, granted: false }), '', 'saves lasted, so no warning');
+  assertEq(warn(chrome, { installed: true, granted: true }), '', 'Chrome app that keeps saves');
+  assertEq(warn(chrome, { installed: true, fresh: true, granted: true }), 'maybe', 'Chrome app that starts empty');
+  assertEq(warn(chrome, { fresh: true, wasGranted: true, granted: true }), 'maybe', 'tab whose earlier visit was erased');
+  assertEq(warn(chrome, { fresh: true, granted: false }), '', 'new player in a tab');
+  assertEq(warn(edge, { installed: true, fresh: true, granted: true }), 'maybe', 'Edge app that starts empty');
+  assertEq(warn(edge, { installed: true, granted: false }), '', 'Edge: the answer alone is not proof');
+  for (const b of [android, tablet, iphone, firefox, safari]) {
+    for (const installed of [true, false]) {
+      for (const granted of [true, false, null]) {
+        assertEq(warn(b, { installed, fresh: true, wasGranted: true, granted }), '', `never on ${b.name} ${installed}`);
+      }
+    }
+  }
+  assert(s.saveTipNeeded(facts(chrome, { granted: false })), 'tip in a Chrome tab');
+  assert(!s.saveTipNeeded(facts(chrome, { granted: true })), 'no tip once Chrome keeps saves');
+  assert(!s.saveTipNeeded(facts(chrome, { granted: false, kept: true })), 'no tip once saves have lasted');
+  assert(s.saveTipNeeded(facts(edge, { granted: true })), 'tip in Edge');
+  assert(!s.saveTipNeeded(facts(iphone)) && !s.saveTipNeeded(facts(android)), 'no tip on phones');
+
+  for (const kind of ['likely', 'maybe', 'tip']) {
+    for (const b of [chrome, edge, firefox, safari]) {
+      const h = s.saveHelp(kind, b);
+      assert(h.title && h.body && h.steps.length >= 3 && !/undefined/.test(JSON.stringify(h)), `words for ${kind} ${b.name}`);
+    }
+  }
+}
+
 section('sw cache cleanup');
 {
   const src = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');

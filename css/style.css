@@ -875,6 +875,67 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
     inset 0 2px 0 rgba(255, 255, 255, 0.45);
 }
 
+.sheet-saves {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.sheet-saves button {
+  border: none;
+  background: none;
+  padding: 4px 2px;
+  color: var(--cyan);
+  font-size: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- saved games notice ---------- */
+.save-notice {
+  background: var(--panel);
+  border: 1px solid rgba(255, 213, 106, 0.5);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  line-height: 1.5;
+}
+
+.save-notice[data-kind="tip"] { border-color: var(--line-strong); }
+
+.save-notice h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--gold);
+}
+
+.save-notice[data-kind="tip"] h2 { color: var(--text); }
+.save-notice p { margin: 0; max-width: 68ch; }
+.save-notice ol { margin: 14px 0 12px; padding-left: 1.4em; max-width: 68ch; }
+.save-notice li { margin-bottom: 8px; }
+.save-notice-help p + p { margin-top: 6px; }
+
+.save-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.save-notice-how {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--gold);
+  color: #1b1503;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.save-notice-how:hover { filter: brightness(1.08); }
+
 /* ---------- toast ---------- */
 .toast {
   position: fixed;

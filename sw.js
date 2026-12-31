@@ -1,6 +1,6 @@
 // Arcade Hub service worker — caches the launcher shell for instant/offline open.
 // Bump with HUB_VERSION / GAME_VERSION in js/config.js (MAJOR.MINOR.PATCH).
-const CACHE = 'arcade-hub-1.1.072';
+const CACHE = 'arcade-hub-1.1.073';
 
 const ASSETS = [
   './',
@@ -11,6 +11,7 @@ const ASSETS = [
   './css/style.css',
   './js/config.js',
   './js/catalog.js',
+  './js/saves.js',
   './js/app.js',
   './games.json',
   './manifest.webmanifest',

@@ -1,6 +1,6 @@
 # Architecture
 
-A static site with no build step. Three plain scripts load in order from `index.html`.
+A static site with no build step. Four plain scripts load in order from `index.html`.
 
 ## Files
 
@@ -10,6 +10,7 @@ A static site with no build step. Three plain scripts load in order from `index.
 | `css/style.css` | Styles |
 | `js/config.js` | `HUB_VERSION`, also exported as `GAME_VERSION` |
 | `js/catalog.js` | Pure helpers: filtering, tags, recent plays, catalog validation, version parsing. Also loaded by the tests. |
+| `js/saves.js` | Pure helpers: working out whether the browser erases saved games on close, and the words for the notice. Also loaded by the tests. |
 | `js/app.js` | Rendering the grid, hero and detail sheet, input, the install prompt, service worker registration, update checks |
 | `games.json` | Game catalog |
 | `manifest.webmanifest` | PWA manifest |
@@ -31,6 +32,17 @@ The detail sheet shows each game's live version. `fetchLiveVersion()` tries thes
 2. otherwise `js/config.js`, `js/config/index.js`, `js/core/constants.js`, `js/constants.js`
 
 If none of them can be read, it falls back to the `version` field in `games.json`.
+
+## Saved games notice
+
+Some browsers erase everything a site has saved each time they close, and that takes the games' saves with it. A page can't read that setting, so `saves.js` works it out on computers with a Chromium browser:
+
+- **Likely:** the hub runs as an installed app in Chrome and `navigator.storage.persist()` says no. Chrome always says yes to an installed app, unless it is set to erase the data on close. This works before anything is lost.
+- **Maybe:** nothing at all was stored when the hub opened, although it is installed or its storage was once marked to be kept. A new computer with synced apps looks the same, so the wording asks instead of telling.
+
+Neither shows once data has lasted 12 hours (`kept`). In an ordinary tab a wiped player looks like a new one, so game details carry a quiet line, "Keep my saves safe", until data has lasted. Phones, tablets and Safari get nothing.
+
+The first visit and the player's "Not now" are stored in localStorage under `arcade-hub-visit`. The same key in sessionStorage holds what this window found on opening, because the first visit reloads the page. The check runs before the service worker registers, since that stores files too.
 
 ## Updates and offline
 
