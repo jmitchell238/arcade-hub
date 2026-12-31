@@ -37,6 +37,22 @@
     </header>
 
     <main id="main">
+      <section id="saveNotice" class="save-notice hidden" aria-labelledby="saveNoticeTitle">
+        <div class="save-notice-text">
+          <h2 id="saveNoticeTitle"></h2>
+          <p id="saveNoticeBody"></p>
+        </div>
+        <div id="saveNoticeHelp" class="save-notice-help hidden">
+          <ol id="saveNoticeSteps"></ol>
+          <p id="saveNoticeAfter"></p>
+          <p id="saveNoticeGrownUp" class="muted"></p>
+        </div>
+        <div class="save-notice-actions">
+          <button id="saveNoticeHow" class="save-notice-how" type="button" aria-expanded="false" aria-controls="saveNoticeHelp">Show me how</button>
+          <button id="saveNoticeClose" class="ghost-btn" type="button">Not now</button>
+        </div>
+      </section>
+
       <section id="featured" class="hidden" aria-label="Featured game"></section>
 
       <section class="section" aria-labelledby="libraryHeading">
@@ -84,6 +100,7 @@
         <p id="sheetSub" class="sheet-sub"></p>
         <p id="sheetDesc" class="sheet-desc"></p>
         <button id="playBtn" class="play-btn" type="button">▶  Play</button>
+        <p id="sheetSaves" class="sheet-saves hidden">Games save in this browser. <button id="sheetSavesHow" type="button">Keep my saves safe</button></p>
         <a id="openNewTab" class="text-link" href="#" target="_blank" rel="noopener">Open in new tab</a>
       </div>
     </div>
@@ -93,6 +110,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/catalog.js"></script>
+  <script src="js/saves.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -35,6 +35,10 @@
     playBtn: $('#playBtn'),
     openNewTab: $('#openNewTab'),
     toast: $('#toast'),
+    saveNotice: $('#saveNotice'),
+    saveNoticeHelp: $('#saveNoticeHelp'),
+    saveNoticeHow: $('#saveNoticeHow'),
+    sheetSaves: $('#sheetSaves'),
   };
 
   /** @type {{ id: string, title: string, subtitle?: string, description?: string, url: string, cover?: string, accent?: string, tags?: string[], featured?: boolean }[]} */
@@ -456,6 +460,98 @@
     }
   }
 
+  // ---------- saved games: warn when the browser erases them on close ----------
+  function readJson(store, key) {
+    try { return JSON.parse(store.getItem(key)) || null; } catch { return null; }
+  }
+  function writeJson(store, key, value) {
+    try { store.setItem(key, JSON.stringify(value)); } catch { /* storage is off */ }
+  }
+
+  /** Whether anything at all is stored for this site. The games share it with the hub. */
+  async function anythingStored() {
+    try { if (localStorage.length) return true; } catch { /* storage is off */ }
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) return true;
+    try { if ((await caches.keys()).length) return true; } catch { /* no caches */ }
+    try { if ((await indexedDB.databases()).length) return true; } catch { /* can't list */ }
+    return false;
+  }
+
+  /**
+   * Facts for saveWarning(). Must finish before the service worker registers, because
+   * that stores files and reloads the page on a first visit. What this window found
+   * is kept in sessionStorage so the reload, or coming back from a game, agrees.
+   */
+  async function readSaveFacts() {
+    const browser = saveBrowser(navigator);
+    const installed = window.matchMedia('(display-mode: standalone)').matches;
+    const now = Date.now();
+    const visit = readJson(localStorage, VISIT_KEY);
+    let win = readJson(sessionStorage, VISIT_KEY);
+    if (!win || !visit) {
+      win = { fresh: !(await anythingStored()), wasGranted: false, closed: !!(win && win.closed) };
+      if (browser.chromium && navigator.storage && navigator.storage.persisted) {
+        win.wasGranted = await navigator.storage.persisted().catch(() => false);
+      }
+      const kept = !!visit && (visit.kept || now - visit.first > VISIT_KEPT_MS);
+      writeJson(localStorage, VISIT_KEY, { closed: false, ...visit, first: visit ? visit.first : now, kept });
+      writeJson(sessionStorage, VISIT_KEY, win);
+    }
+    const saved = readJson(localStorage, VISIT_KEY) || {};
+    return {
+      browser, installed, fresh: win.fresh, wasGranted: win.wasGranted, granted: null,
+      kept: !!saved.kept, closed: !!(saved.closed || win.closed),
+    };
+  }
+
+  /** Bold the **setting names** in a step. */
+  function stepHtml(step) {
+    return _escapeHtml(step).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  }
+
+  function openSaveHelp(open) {
+    els.saveNoticeHelp.classList.toggle('hidden', !open);
+    els.saveNoticeHow.classList.toggle('hidden', open);
+    els.saveNoticeHow.setAttribute('aria-expanded', String(open));
+    $('#saveNoticeClose').textContent = open ? 'Done' : 'Not now';
+  }
+
+  function showSaveNotice(kind, browser, open) {
+    const help = saveHelp(kind, browser);
+    els.saveNotice.dataset.kind = kind;
+    $('#saveNoticeTitle').textContent = help.title;
+    $('#saveNoticeBody').textContent = help.body;
+    $('#saveNoticeSteps').innerHTML = help.steps.map(s => `<li>${stepHtml(s)}</li>`).join('');
+    $('#saveNoticeAfter').textContent = help.after;
+    $('#saveNoticeGrownUp').textContent = help.grownUp;
+    openSaveHelp(open);
+    els.saveNotice.classList.remove('hidden');
+  }
+
+  async function setupSaveNotice(facts) {
+    // Only Chromium answers by itself. Firefox would ask the player, so it isn't asked.
+    if (facts.browser.chromium && facts.browser.computer && navigator.storage && navigator.storage.persist) {
+      facts.granted = await navigator.storage.persist().catch(() => null);
+    }
+    const kind = saveWarning(facts);
+    if (kind && !facts.closed) showSaveNotice(kind, facts.browser, false);
+    els.sheetSaves.classList.toggle('hidden', !!kind || !saveTipNeeded(facts));
+
+    els.saveNoticeHow.addEventListener('click', () => openSaveHelp(true));
+    $('#saveNoticeClose').addEventListener('click', () => {
+      els.saveNotice.classList.add('hidden');
+      if (els.saveNotice.dataset.kind === 'tip') return;
+      // Lasts until the data is erased again, which is when it's worth showing again.
+      writeJson(localStorage, VISIT_KEY, { ...readJson(localStorage, VISIT_KEY), closed: true });
+      writeJson(sessionStorage, VISIT_KEY, { ...readJson(sessionStorage, VISIT_KEY), closed: true });
+    });
+    $('#sheetSavesHow').addEventListener('click', () => {
+      closeSheet();
+      showSaveNotice('tip', facts.browser, true);
+      els.saveNotice.scrollIntoView({ block: 'center' });
+    });
+  }
+
   // ---------- version UI ----------
   function applyVersionLabels() {
     const name = (typeof HUB_NAME !== 'undefined' ? HUB_NAME : 'Arcade Hub');
@@ -577,7 +673,13 @@
   async function boot() {
     applyVersionLabels();
     setupInstall();
-    registerSW();
+    // The notice is an extra: if anything in it fails or hangs, the hub still starts.
+    Promise.race([
+      readSaveFacts(),
+      new Promise((_, reject) => setTimeout(reject, 3000, new Error('took too long'))),
+    ])
+      .then(facts => { registerSW(); return setupSaveNotice(facts); }, () => registerSW())
+      .catch(err => console.warn('[hub] save check failed', err));
     document.addEventListener('click', onClick);
     document.addEventListener('touchstart', onTouchStart, { passive: true });
     document.addEventListener('touchend', onTouchEnd, { passive: false });
