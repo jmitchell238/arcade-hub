@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.085"
+    "appVersion": "1.1.086"
   },
   "games": [
     {
@@ -126,6 +126,24 @@
       "featured": false,
       "repo": "Skyloam",
       "version": "0.1.000"
+    },
+    {
+      "id": "ribbon-row",
+      "title": "Ribbon Row",
+      "subtitle": "Dress up · style · play",
+      "description": "Style the people who live on a little shopping street. Mix hair, faces, clothes, hats and things to hold, repaint every piece, and fill a look book and photo album. Then take everyone to the fashion show, the sleepover room and the café. Unwrap a free St. Patrick's Day pack in the gift shop. No ads, no purchases, no timers.",
+      "url": "https://jmitchell238.github.io/ribbon-row/",
+      "cover": "art/covers/ribbon-row.jpg",
+      "featuredDesktop": "art/featured/ribbon-row-desktop.jpg",
+      "featuredMobile": "art/featured/ribbon-row-mobile.jpg",
+      "accent": "#e04a83",
+      "tags": [
+        "Kids",
+        "Casual"
+      ],
+      "featured": false,
+      "repo": "ribbon-row",
+      "version": "1.0.000"
     },
     {
       "id": "voidrush",
