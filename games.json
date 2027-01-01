@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.080"
+    "appVersion": "1.1.081"
   },
   "games": [
     {
@@ -161,7 +161,7 @@
       ],
       "featured": false,
       "repo": "orb-merge-run",
-      "version": "1.4.000"
+      "version": "1.5.000"
     },
     {
       "id": "crowd-clash",
@@ -180,7 +180,7 @@
       ],
       "featured": false,
       "repo": "crowd-runner",
-      "version": "1.1.1"
+      "version": "1.2.0"
     },
     {
       "id": "drop-and-fuse",
@@ -256,7 +256,7 @@
       ],
       "featured": false,
       "repo": "bottle-sort",
-      "version": "1.3.000"
+      "version": "1.4.000"
     },
     {
       "id": "maze-adventure",
