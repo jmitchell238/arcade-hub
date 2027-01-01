@@ -296,6 +296,8 @@ section('PWA shell + HTML');
   assert(html.includes('id="gameGrid"'), 'game grid');
   assert(html.includes('id="filterBtn"') && html.includes('class="filter-menu hidden"'), 'tags sit in a menu that starts shut');
   assert(html.includes('id="playBtn"'), 'play button in sheet');
+  assert(/class="sheet-body"[\s\S]*?<\/div>\s*(<!--.*?-->\s*)?<div class="sheet-foot">\s*<button id="playBtn"/.test(html),
+    'play button is outside the part of the sheet that scrolls');
   assert(html.includes('id="sheetVersion"'), 'sheet version element');
   assert(html.includes('apple-mobile-web-app-capable'), 'iOS PWA meta');
 

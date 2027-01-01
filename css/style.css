@@ -707,26 +707,25 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   padding: 0;
 }
 
+/* Picture, details, then the foot with Play. Only the details scroll. */
 .sheet-panel {
+  --accent: var(--sheet-accent, #58d68d);
   position: relative;
   z-index: 1;
-  width: min(480px, 100%);
-  max-height: min(92dvh, 820px);
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  border-radius: 24px 24px 0 0;
-  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5);
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  max-height: 94vh;
+  max-height: 94dvh;
+  background:
+    radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    var(--panel);
+  border: 2px solid var(--line-strong);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
   animation: sheetUp 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
-  padding-bottom: var(--safe-bot);
-}
-
-@media (min-width: 560px) {
-  .sheet { place-items: center; }
-  .sheet-panel {
-    border-radius: 22px;
-    max-height: min(88dvh, 760px);
-  }
 }
 
 @keyframes sheetUp {
@@ -739,22 +738,34 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   top: 12px;
   right: 12px;
   z-index: 3;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
+  padding: 0; /* iPad buttons have side padding of their own, which pushed the cross off center */
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   background: rgba(7, 11, 22, 0.7);
   color: #fff;
-  font-size: 1rem;
   cursor: pointer;
   display: grid;
   place-items: center;
 }
 
+.sheet-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
 .sheet-close:hover { background: rgba(255, 255, 255, 0.12); }
 
 .sheet-cover {
+  flex: 0 1000 auto; /* gives up height before the words have to scroll */
   aspect-ratio: 16 / 9;
+  min-height: 130px;
   background-color: #10182c;
   position: relative;
   overflow: hidden;
@@ -766,7 +777,7 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 12%; /* most covers have their name near the top */
   display: block;
   border: 0;
   pointer-events: none;
@@ -774,32 +785,20 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   z-index: 0;
 }
 
-.sheet-cover::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 50%;
-  background: linear-gradient(to top, var(--panel), transparent);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Version sits at the top of the detail sheet cover (not on library cards) */
-.sheet-version {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  max-width: calc(100% - 64px); /* leave room for close button */
-  pointer-events: none;
-}
-
 .sheet-body {
-  padding: 4px 22px 26px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  padding: 16px 22px 6px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
+
+.sheet-body > * { flex: none; }
 
 .sheet-body .tags {
   display: flex;
@@ -808,8 +807,8 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
 }
 
 .sheet-body h2 {
-  margin: 2px 0 0;
-  font-size: 1.65rem;
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 1.9rem);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -819,15 +818,47 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   margin: 0;
   color: var(--cyan);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .sheet-desc {
-  margin: 4px 0 8px;
-  color: #c7d0ea;
-  line-height: 1.5;
-  font-size: 0.95rem;
+  margin: 2px 0 4px;
+  color: #d5dcf2;
+  line-height: 1.45;
+  font-size: 1rem;
 }
+
+.sheet-foot {
+  flex: none;
+  padding: 10px 22px calc(12px + var(--safe-bot));
+}
+
+.sheet-foot .play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 62px;
+  margin: 0;
+  padding: 0 20px;
+  font-size: 1.45rem;
+}
+
+.sheet-foot .play-btn svg { width: 26px; height: 26px; fill: currentColor; pointer-events: none; }
+
+.sheet-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.sheet-more .text-link { margin: 0; padding: 12px 0; }
+
+.sheet-version { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
 
 .play-btn {
   border: none;
@@ -890,6 +921,42 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   font-size: inherit;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* Upright phones with little height: a flatter picture leaves room for the words */
+@media (orientation: portrait) and (max-height: 700px) {
+  .sheet-body { padding-top: 12px; gap: 6px; }
+  .sheet-desc { font-size: 0.95rem; line-height: 1.4; }
+}
+
+/* Tablets and computers: a card in the middle */
+@media (min-width: 560px) {
+  .sheet { place-items: center; padding: 12px; }
+  .sheet-panel { width: min(600px, 100%); max-height: 88vh; max-height: 88dvh; border-radius: 28px; }
+}
+
+/* Wide and low, such as a phone held sideways: picture on the left, the rest beside it */
+@media (orientation: landscape) and (max-height: 560px) {
+  .sheet {
+    place-items: center;
+    padding: 8px calc(8px + env(safe-area-inset-right, 0px)) 8px calc(8px + env(safe-area-inset-left, 0px));
+  }
+  .sheet-panel {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: min(860px, 100%);
+    height: min(380px, 100%);
+    max-height: 100%;
+    border-radius: 24px;
+  }
+  .sheet-cover { grid-row: 1 / 3; aspect-ratio: auto; min-height: 0; }
+  .sheet-body { padding: 14px 64px 4px 18px; gap: 5px; }
+  .sheet-body h2 { font-size: 1.45rem; }
+  .sheet-sub, .sheet-desc { font-size: 0.95rem; }
+  .sheet-foot { padding: 8px 18px calc(4px + var(--safe-bot)); }
+  .sheet-foot .play-btn { min-height: 54px; font-size: 1.3rem; }
+  .sheet-more { margin-top: 4px; }
 }
 
 /* ---------- saved games notice ---------- */

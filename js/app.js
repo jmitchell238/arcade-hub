@@ -269,6 +269,8 @@
       }
     }
     els.playBtn.style.setProperty('--btn-accent', game.accent || '#58d68d');
+    els.sheet.style.setProperty('--sheet-accent', game.accent || '#58d68d');
+    els.sheet.querySelector('.sheet-body').scrollTop = 0;
     els.playBtn.dataset.accent = '1';
     els.openNewTab.href = game.url;
     els.sheet.classList.remove('hidden');
