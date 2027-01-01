@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.074"
+    "appVersion": "1.1.075"
   },
   "games": [
     {
@@ -313,7 +313,7 @@
       ],
       "featured": false,
       "repo": "bubble-pop-garden",
-      "version": "1.0.002"
+      "version": "1.1.000"
     },
     {
       "id": "color-match-pond",
@@ -389,7 +389,7 @@
       ],
       "featured": false,
       "repo": "shape-train",
-      "version": "1.0.006"
+      "version": "1.1.000"
     },
     {
       "id": "dress-up-dino",
@@ -408,7 +408,7 @@
       ],
       "featured": false,
       "repo": "dress-up-dino",
-      "version": "1.0.004"
+      "version": "1.1.000"
     },
     {
       "id": "number-caterpillar",
@@ -465,7 +465,7 @@
       ],
       "featured": false,
       "repo": "cozy-racers",
-      "version": "1.3.001"
+      "version": "1.4.000"
     },
     {
       "id": "dress-up-mermaid",
