@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.082"
+    "appVersion": "1.1.083"
   },
   "games": [
     {
@@ -142,7 +142,7 @@
       ],
       "featured": false,
       "repo": "hole-game",
-      "version": "2.43.018"
+      "version": "2.47.000"
     },
     {
       "id": "orb-merge-run",
