@@ -128,6 +128,21 @@ function pickFeatured(games, date = new Date()) {
   return pool[((week % pool.length) + pool.length) % pool.length];
 }
 
+/**
+ * Ids of the games this device holds a full offline copy of.
+ * A game's service worker only turns active once its files are stored; the
+ * stored page is checked too, because browsers can clear storage on their own.
+ * @param {{ id: string, url?: string }[]} games
+ * @param {string[]} activeScopes scopes of active service workers
+ * @param {string[]} storedPages game addresses whose page is in storage
+ * @returns {Set<string>}
+ */
+function downloadedGameIds(games, activeScopes, storedPages) {
+  const scopes = new Set(activeScopes || []);
+  const pages = new Set(storedPages || []);
+  return new Set((games || []).filter(g => g.url && scopes.has(g.url) && pages.has(g.url)).map(g => g.id));
+}
+
 function loadRecent(storage, key = RECENT_KEY_DEFAULT) {
   try {
     const raw = storage.getItem(key);
@@ -237,6 +252,7 @@ if (typeof module !== 'undefined' && module.exports) {
     filteredGames,
     byId,
     pickFeatured,
+    downloadedGameIds,
     loadRecent,
     saveRecent,
     validateCatalog,

@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.084"
+    "appVersion": "1.1.085"
   },
   "games": [
     {
@@ -75,6 +75,7 @@
       "url": "https://jmitchell238.github.io/antling-hollow/",
       "cover": "art/covers/antling-hollow.jpg",
       "featuredDesktop": "art/featured/antling-hollow-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/antling-hollow-mobile.jpg",
       "accent": "#e8583c",
       "tags": [
@@ -95,6 +96,7 @@
       "url": "https://jmitchell238.github.io/buttonbrook/",
       "cover": "art/covers/buttonbrook.jpg",
       "featuredDesktop": "art/featured/buttonbrook-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/buttonbrook-mobile.jpg",
       "accent": "#c8506b",
       "tags": [
@@ -133,6 +135,7 @@
       "url": "https://jmitchell238.github.io/hole-game/",
       "cover": "art/covers/voidrush.jpg",
       "featuredDesktop": "art/featured/voidrush-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/voidrush-mobile.jpg",
       "accent": "#58d68d",
       "tags": [
@@ -152,6 +155,7 @@
       "url": "https://jmitchell238.github.io/orb-merge-run/",
       "cover": "art/covers/orb-merge-run.jpg",
       "featuredDesktop": "art/featured/orb-merge-run-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/orb-merge-run-mobile.jpg",
       "accent": "#7af0ff",
       "tags": [
@@ -171,6 +175,7 @@
       "url": "https://jmitchell238.github.io/crowd-runner/",
       "cover": "art/covers/crowd-clash.jpg",
       "featuredDesktop": "art/featured/crowd-clash-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/crowd-clash-mobile.jpg",
       "accent": "#ffd23e",
       "tags": [
@@ -190,6 +195,7 @@
       "url": "https://jmitchell238.github.io/drop-and-fuse/",
       "cover": "art/covers/drop-and-fuse.jpg",
       "featuredDesktop": "art/featured/drop-and-fuse-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/drop-and-fuse-mobile.jpg",
       "accent": "#3de7ff",
       "tags": [
@@ -247,6 +253,7 @@
       "url": "https://jmitchell238.github.io/bottle-sort/",
       "cover": "art/covers/bottle-sort.jpg",
       "featuredDesktop": "art/featured/bottle-sort-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/bottle-sort-mobile.jpg",
       "accent": "#3de7ff",
       "tags": [
@@ -266,6 +273,7 @@
       "url": "https://jmitchell238.github.io/maze-adventure/",
       "cover": "art/covers/maze-adventure.jpg",
       "featuredDesktop": "art/featured/maze-adventure-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/maze-adventure-mobile.jpg",
       "accent": "#7dffa0",
       "tags": [
@@ -285,6 +293,7 @@
       "url": "https://jmitchell238.github.io/animal-tap-zoo/",
       "cover": "art/covers/animal-tap-zoo.jpg",
       "featuredDesktop": "art/featured/animal-tap-zoo-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/animal-tap-zoo-mobile.jpg",
       "accent": "#7dffa0",
       "tags": [
@@ -304,6 +313,7 @@
       "url": "https://jmitchell238.github.io/bubble-pop-garden/",
       "cover": "art/covers/bubble-pop-garden.jpg",
       "featuredDesktop": "art/featured/bubble-pop-garden-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/bubble-pop-garden-mobile.jpg",
       "accent": "#7ec8e3",
       "tags": [
@@ -323,6 +333,7 @@
       "url": "https://jmitchell238.github.io/color-match-pond/",
       "cover": "art/covers/color-match-pond.jpg",
       "featuredDesktop": "art/featured/color-match-pond-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/color-match-pond-mobile.jpg",
       "accent": "#4fc3f7",
       "tags": [
@@ -342,6 +353,7 @@
       "url": "https://jmitchell238.github.io/hide-seek-rooms/",
       "cover": "art/covers/hide-seek-rooms.jpg",
       "featuredDesktop": "art/featured/hide-seek-rooms-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/hide-seek-rooms-mobile.jpg",
       "accent": "#f48fb1",
       "tags": [
@@ -361,6 +373,7 @@
       "url": "https://jmitchell238.github.io/treasure-dig/",
       "cover": "art/covers/treasure-dig.jpg",
       "featuredDesktop": "art/featured/treasure-dig-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/treasure-dig-mobile.jpg",
       "accent": "#ffd54f",
       "tags": [
@@ -380,6 +393,7 @@
       "url": "https://jmitchell238.github.io/shape-train/",
       "cover": "art/covers/shape-train.jpg",
       "featuredDesktop": "art/featured/shape-train-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/shape-train-mobile.jpg",
       "accent": "#ef5350",
       "tags": [
@@ -399,6 +413,7 @@
       "url": "https://jmitchell238.github.io/dress-up-dino/",
       "cover": "art/covers/dress-up-dino.jpg",
       "featuredDesktop": "art/featured/dress-up-dino-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/dress-up-dino-mobile.jpg",
       "accent": "#ce93d8",
       "tags": [
@@ -418,6 +433,7 @@
       "url": "https://jmitchell238.github.io/number-caterpillar/",
       "cover": "art/covers/number-caterpillar.jpg",
       "featuredDesktop": "art/featured/number-caterpillar-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/number-caterpillar-mobile.jpg",
       "accent": "#7cb342",
       "tags": [
@@ -437,6 +453,7 @@
       "url": "https://jmitchell238.github.io/letter-picnic/",
       "cover": "art/covers/letter-picnic.jpg",
       "featuredDesktop": "art/featured/letter-picnic-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/letter-picnic-mobile.jpg",
       "accent": "#ef5350",
       "tags": [
@@ -456,6 +473,7 @@
       "url": "https://jmitchell238.github.io/cozy-racers/",
       "cover": "art/covers/cozy-racers.jpg",
       "featuredDesktop": "art/featured/cozy-racers-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/cozy-racers-mobile.jpg",
       "accent": "#66bb6a",
       "tags": [

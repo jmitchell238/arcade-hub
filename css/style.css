@@ -541,6 +541,41 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
 
 
 
+/* Green tick: on this device, plays without internet. Cloud: needs internet the first time. */
+.dl-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 11, 22, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  pointer-events: none;
+}
+
+.dl-badge[hidden] { display: none; }
+.dl-badge.has { background: #2fbf5b; border-color: #fff; }
+
+.dl-badge svg, .dl-tag svg, .need-net-card svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dl-badge.has svg, .dl-tag.has svg { stroke-width: 3.4; }
+.dl-tag { display: inline-flex; align-items: center; gap: 4px; }
+.dl-tag svg { width: 13px; height: 13px; }
+.dl-tag.has { color: #7df0a0; border-color: rgba(125, 240, 160, 0.45); }
+
 .card-play {
   position: absolute;
   right: 10px;
@@ -694,6 +729,8 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   z-index: 50;
   display: grid;
   place-items: end center;
+  /* floats clear of the edges and the home bar */
+  padding: calc(12px + var(--safe-top)) 12px max(12px, var(--safe-bot));
 }
 
 .sheet-backdrop {
@@ -715,15 +752,14 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   display: flex;
   flex-direction: column;
   width: min(520px, 100%);
-  max-height: 94vh;
-  max-height: 94dvh;
+  max-height: 100%;
   background:
     radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
     var(--panel);
   border: 2px solid var(--line-strong);
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  border-radius: 28px 28px 0 0;
-  box-shadow: 0 -12px 60px rgba(0, 0, 0, 0.55);
+  border-radius: 28px;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.55);
   overflow: hidden;
   animation: sheetUp 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
 }
@@ -814,6 +850,18 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   line-height: 1.1;
 }
 
+/* The picture already shows the name: keep it for screen readers only */
+.name-in-art .sheet-body h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.name-in-art .sheet-sub { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+
 .sheet-sub {
   margin: 0;
   color: var(--cyan);
@@ -830,7 +878,7 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
 
 .sheet-foot {
   flex: none;
-  padding: 10px 22px calc(12px + var(--safe-bot));
+  padding: 10px 18px 6px;
 }
 
 .sheet-foot .play-btn {
@@ -853,7 +901,8 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  margin-top: 8px;
+  margin-top: 5px;
+  padding: 0 6px;
 }
 
 .sheet-more .text-link { margin: 0; padding: 12px 0; }
@@ -931,7 +980,7 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
 
 /* Tablets and computers: a card in the middle */
 @media (min-width: 560px) {
-  .sheet { place-items: center; padding: 12px; }
+  .sheet { place-items: center; }
   .sheet-panel { width: min(600px, 100%); max-height: 88vh; max-height: 88dvh; border-radius: 28px; }
 }
 
@@ -943,18 +992,19 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
   }
   .sheet-panel {
     display: grid;
-    grid-template-columns: 46% 1fr;
+    grid-template-columns: auto 1fr;
     grid-template-rows: minmax(0, 1fr) auto;
-    width: min(860px, 100%);
+    width: min(740px, 100%);
     height: min(380px, 100%);
     max-height: 100%;
     border-radius: 24px;
   }
-  .sheet-cover { grid-row: 1 / 3; aspect-ratio: auto; min-height: 0; }
-  .sheet-body { padding: 14px 64px 4px 18px; gap: 5px; }
+  /* the whole 3:4 poster, as tall as the card */
+  .sheet-cover { grid-row: 1 / 3; aspect-ratio: auto; min-height: 0; width: calc((min(380px, 100vh - 16px) - 4px) * 0.75); }
+  .sheet-body { padding: 18px 64px 4px 20px; gap: 8px; }
   .sheet-body h2 { font-size: 1.45rem; }
-  .sheet-sub, .sheet-desc { font-size: 0.95rem; }
-  .sheet-foot { padding: 8px 18px calc(4px + var(--safe-bot)); }
+  .sheet-desc { font-size: 0.95rem; }
+  .sheet-foot { padding: 8px 20px 4px; }
   .sheet-foot .play-btn { min-height: 54px; font-size: 1.3rem; }
   .sheet-more { margin-top: 4px; }
 }
@@ -1002,6 +1052,33 @@ button, a, .game-card, .filter-chip, .filter-btn, .recent-chip, .featured-cta, .
 }
 
 .save-notice-how:hover { filter: brightness(1.08); }
+
+/* ---------- game not downloaded and no internet ---------- */
+.need-net {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 6, 14, 0.72);
+}
+
+.need-net-card {
+  width: min(360px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 20px 22px 24px;
+  border-radius: 24px;
+  border: 2px solid var(--line-strong);
+  background: #111a2e;
+  text-align: center;
+}
+
+.need-net-card svg { width: 52px; height: 52px; stroke-width: 1.6; color: var(--cyan); }
+.need-net-card h2 { margin: 4px 0 8px; font-size: 1.25rem; line-height: 1.25; }
+.need-net-card p { margin: 0 0 16px; color: #d5dcf2; line-height: 1.45; }
+.need-net-card .play-btn { width: 100%; margin: 0; }
 
 /* ---------- toast ---------- */
 .toast {

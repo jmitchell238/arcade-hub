@@ -39,6 +39,9 @@
     saveNoticeHelp: $('#saveNoticeHelp'),
     saveNoticeHow: $('#saveNoticeHow'),
     sheetSaves: $('#sheetSaves'),
+    needNet: $('#needNet'),
+    needNetTitle: $('#needNetTitle'),
+    needNetOk: $('#needNetOk'),
   };
 
   /** @type {{ id: string, title: string, subtitle?: string, description?: string, url: string, cover?: string, accent?: string, tags?: string[], featured?: boolean }[]} */
@@ -186,6 +189,7 @@
         aria-label="${_escapeHtml(g.title)}">
         <div class="card-cover">
           ${cover}
+          <span class="dl-badge" hidden></span>
           <span class="card-play" aria-hidden="true">▶</span>
         </div>
         <div class="card-meta">
@@ -202,6 +206,7 @@
     els.gameCount.textContent = `${games.length} game${games.length === 1 ? '' : 's'}`;
     els.gameGrid.innerHTML = list.map((g, i) => cardHtml(g, i)).join('');
     els.emptyState.classList.toggle('hidden', list.length > 0);
+    paintDownloads();
   }
 
   function renderRecent() {
@@ -229,13 +234,88 @@
     renderRecent();
   }
 
+  // ---------- downloaded games ----------
+  const DL_ICONS = {
+    yes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>',
+    no: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4.3 4.3 0 0 1-.6-8.56A5.8 5.8 0 0 1 17.6 9.6 3.75 3.75 0 0 1 17.2 17M12 11v9m-3-3l3 3 3-3"/></svg>',
+  };
+  /** Ids stored on this device, or null while unknown (then no badges show). */
+  let downloaded = null;
+
+  async function refreshDownloads() {
+    if (!navigator.serviceWorker || !window.caches) return;
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      const scopes = regs.filter(r => r.active).map(r => r.scope);
+      const stored = await Promise.all(games
+        .filter(g => scopes.includes(g.url))
+        .map(async g => (await caches.match(g.url, { ignoreSearch: true })
+          || await caches.match(g.url + 'index.html', { ignoreSearch: true })) ? g.url : null));
+      downloaded = downloadedGameIds(games, scopes, stored.filter(Boolean));
+    } catch (err) {
+      console.warn('[hub] download check failed', err);
+      downloaded = null;
+    }
+    paintDownloads();
+  }
+
+  function paintDownloads() {
+    for (const card of els.gameGrid.querySelectorAll('.game-card')) {
+      const badge = card.querySelector('.dl-badge');
+      const game = _byId(card.dataset.id);
+      if (!badge || !game) continue;
+      badge.hidden = !downloaded;
+      if (!downloaded) continue;
+      const has = downloaded.has(game.id);
+      badge.classList.toggle('has', has);
+      badge.innerHTML = has ? DL_ICONS.yes : DL_ICONS.no;
+      card.setAttribute('aria-label', `${game.title}, ${has ? 'downloaded' : 'not downloaded'}`);
+    }
+    paintSheetDownload();
+  }
+
+  function paintSheetDownload() {
+    const old = els.sheetTags.querySelector('.dl-tag');
+    if (old) old.remove();
+    if (!activeGame || !downloaded) return;
+    const has = downloaded.has(activeGame.id);
+    els.sheetTags.insertAdjacentHTML('afterbegin',
+      `<span class="tag dl-tag${has ? ' has' : ''}">${has ? DL_ICONS.yes + 'Downloaded' : DL_ICONS.no + 'Not downloaded'}</span>`);
+  }
+
+  /** "Connected" is only a guess on some devices, so ask the game's own site. */
+  async function canReach(url) {
+    if (navigator.onLine === false) return false;
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 5000);
+    try {
+      await fetch(url, { method: 'HEAD', cache: 'no-store', signal: stop.signal });
+      return true;
+    } catch { return false; }
+    finally { clearTimeout(timer); }
+  }
+
+  function showNeedNet(game) {
+    els.toast.classList.add('hidden');
+    els.needNetTitle.textContent = `${game.title} isn't downloaded yet`;
+    els.needNet.classList.remove('hidden');
+    els.needNetOk.focus({ preventScroll: true });
+  }
+
+  function closeNeedNet() { els.needNet.classList.add('hidden'); }
+
   // ---------- sheet ----------
+  const sheetSideways = window.matchMedia('(orientation: landscape) and (max-height: 560px)');
+  const onSheetTurn = () => { if (activeGame) openSheet(activeGame); };
+  if (sheetSideways.addEventListener) sheetSideways.addEventListener('change', onSheetTurn);
+
   function openSheet(game) {
     if (!game) return;
     activeGame = game;
     // Prefer <img> so cover art shows reliably on iPad WebKit (bg-image can fail with shorthand resets).
     let img = els.sheetCover.querySelector('.sheet-cover-img');
-    const sheetArt = game.featuredDesktop || game.cover;
+    // Held sideways, the tall poster fits beside the words (same rule as the CSS)
+    const sheetArt = (sheetSideways.matches && game.cover) || game.featuredDesktop || game.cover;
     if (sheetArt) {
       if (!img) {
         img = document.createElement('img');
@@ -254,7 +334,10 @@
     els.sheetCover.style.backgroundImage = '';
     els.sheetTags.innerHTML = (game.tags || [])
       .map(t => `<span class="tag">${_escapeHtml(t)}</span>`).join('');
+    paintSheetDownload();
     els.sheetTitle.textContent = game.title;
+    // Every poster has the game's name on it, but only some wide pictures do
+    els.sheet.classList.toggle('name-in-art', !!sheetArt && (sheetArt === game.cover || game.wideArtHasName === true));
     els.sheetSub.textContent = game.subtitle || '';
     els.sheetDesc.textContent = game.description || '';
     // Prefer live GAME_VERSION from the game; catalog version is fallback only
@@ -287,9 +370,15 @@
   }
 
   // ---------- play (links out — games are NOT bundled) ----------
-  function playGame(game, { newTab = false } = {}) {
+  async function playGame(game, { newTab = false } = {}) {
     if (!game || !game.url) {
       toast('This game has no URL yet.');
+      return false;
+    }
+    const stored = !downloaded || downloaded.has(game.id);
+    // A new tab must open straight from the tap, so there only the quick check is used
+    if (!stored && (newTab ? navigator.onLine === false : !(await canReach(game.url)))) {
+      showNeedNet(game);
       return false;
     }
     _saveRecent(game.id);
@@ -313,6 +402,11 @@
   // ---------- events ----------
   function handleActivate(t, e) {
     if (!t || !t.closest) return false;
+
+    if (!els.needNet.classList.contains('hidden')) {
+      if (t === els.needNet || t.closest('#needNetOk')) closeNeedNet();
+      return true;
+    }
 
     // The tag menu: its button opens and shuts it, and a tap anywhere else shuts it.
     if (t.closest('#filterBtn')) {
@@ -416,6 +510,10 @@
 
   function onKey(e) {
     if (e.key === 'Escape') showFilterMenu(false);
+    if (e.key === 'Escape' && !els.needNet.classList.contains('hidden')) {
+      closeNeedNet();
+      return;
+    }
     if (e.key === 'Escape' && !els.sheet.classList.contains('hidden')) {
       closeSheet();
       return;
@@ -710,6 +808,10 @@
     }
 
     renderAll();
+    refreshDownloads();
+    // Coming back from a game: it has probably just been downloaded
+    window.addEventListener('pageshow', e => { if (e.persisted) refreshDownloads(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDownloads(); });
     // Source of truth: each game's GAME_VERSION (not the stale games.json copy)
     hydrateLiveVersions();
   }

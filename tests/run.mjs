@@ -201,6 +201,9 @@ section('featured rotation');
   }
   assertEq(cat.pickFeatured([mk('x'), mk('y')], new Date(2026, 9, 12)).id, 'x', 'no rotate games falls back to first');
   assertEq(cat.pickFeatured([], new Date()), null, 'empty catalog gives null');
+  const dl = cat.downloadedGameIds([{ id: 'a', url: 'https://x/a/' }, { id: 'b', url: 'https://x/b/' }, { id: 'c', url: 'https://x/c/' }],
+    ['https://x/a/', 'https://x/b/'], ['https://x/a/', 'https://x/c/']);
+  assertEq([...dl].join(), 'a', 'a game counts as downloaded only with an active worker and its page in storage');
 }
 
 // -------------------- live games.json --------------------
@@ -302,6 +305,7 @@ section('PWA shell + HTML');
   assert(html.includes('apple-mobile-web-app-capable'), 'iOS PWA meta');
 
   const app = read('js/app.js');
+  assert(app.includes('wideArtHasName') && app.includes('sheetSideways'), 'sheet hides a name the picture already shows');
   assert(app.includes('formatGameVersion') || app.includes('_formatGameVersion'),
     'app formats game versions');
   assert(app.includes('sheetVersion'), 'sheet version element is wired');
