@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.078"
+    "appVersion": "1.1.079"
   },
   "games": [
     {
@@ -199,7 +199,7 @@
       ],
       "featured": false,
       "repo": "drop-and-fuse",
-      "version": "1.1.002"
+      "version": "1.2.000"
     },
     {
       "id": "neon-autofire",
