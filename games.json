@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.090"
+    "appVersion": "1.1.091"
   },
   "games": [
     {
@@ -125,7 +125,7 @@
       ],
       "featured": false,
       "repo": "Skyloam",
-      "version": "0.1.000"
+      "version": "0.1.014"
     },
     {
       "id": "ribbon-row",
@@ -163,7 +163,7 @@
       ],
       "featured": false,
       "repo": "hole-game",
-      "version": "2.48.000"
+      "version": "2.49.000"
     },
     {
       "id": "orb-merge-run",
@@ -183,7 +183,7 @@
       ],
       "featured": false,
       "repo": "orb-merge-run",
-      "version": "1.5.000"
+      "version": "1.6.000"
     },
     {
       "id": "crowd-clash",
@@ -203,7 +203,7 @@
       ],
       "featured": false,
       "repo": "crowd-runner",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "id": "drop-and-fuse",
@@ -223,7 +223,7 @@
       ],
       "featured": false,
       "repo": "drop-and-fuse",
-      "version": "1.2.000"
+      "version": "1.3.000"
     },
     {
       "id": "neon-autofire",
@@ -303,7 +303,7 @@
       ],
       "featured": false,
       "repo": "maze-adventure",
-      "version": "1.3.000"
+      "version": "1.4.000"
     },
     {
       "id": "animal-tap-zoo",
@@ -323,7 +323,7 @@
       ],
       "featured": false,
       "repo": "animal-tap-zoo",
-      "version": "1.2.000"
+      "version": "1.3.000"
     },
     {
       "id": "bubble-pop-garden",
@@ -343,7 +343,7 @@
       ],
       "featured": false,
       "repo": "bubble-pop-garden",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "color-match-pond",
@@ -363,7 +363,7 @@
       ],
       "featured": false,
       "repo": "color-match-pond",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "hide-seek-rooms",
@@ -383,7 +383,7 @@
       ],
       "featured": false,
       "repo": "hide-seek-rooms",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "treasure-dig",
@@ -403,7 +403,7 @@
       ],
       "featured": false,
       "repo": "treasure-dig",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "shape-train",
@@ -443,7 +443,7 @@
       ],
       "featured": false,
       "repo": "dress-up-dino",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "number-caterpillar",
@@ -463,7 +463,7 @@
       ],
       "featured": false,
       "repo": "number-caterpillar",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "letter-picnic",
@@ -483,7 +483,7 @@
       ],
       "featured": false,
       "repo": "letter-picnic",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "cozy-racers",
@@ -503,7 +503,7 @@
       ],
       "featured": false,
       "repo": "cozy-racers",
-      "version": "1.4.000"
+      "version": "1.5.000"
     },
     {
       "id": "dress-up-mermaid",
