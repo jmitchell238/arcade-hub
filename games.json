@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.093"
+    "appVersion": "1.1.094"
   },
   "games": [
     {
@@ -263,7 +263,7 @@
       ],
       "featured": false,
       "repo": "ironvale",
-      "version": "2.9.000"
+      "version": "2.9.001"
     },
     {
       "id": "bottle-sort",
@@ -523,7 +523,7 @@
       ],
       "featured": false,
       "repo": "dress-up-mermaid",
-      "version": "1.2.000"
+      "version": "1.2.001"
     },
     {
       "id": "red-panda-adventure",
