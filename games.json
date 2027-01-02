@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.089"
+    "appVersion": "1.1.090"
   },
   "games": [
     {
@@ -24,7 +24,7 @@
       "featured": false,
       "rotate": true,
       "repo": "leafguard",
-      "version": "0.2.022"
+      "version": "0.2.043"
     },
     {
       "id": "sprout-and-spark",
@@ -44,7 +44,7 @@
       "featured": false,
       "rotate": true,
       "repo": "sprout-and-spark",
-      "version": "0.0.021"
+      "version": "0.0.076"
     },
     {
       "id": "blockbound",
@@ -64,7 +64,7 @@
       "featured": false,
       "rotate": true,
       "repo": "blockbound",
-      "version": "1.9.178",
+      "version": "1.9.198",
       "versionFile": "js/core/constants.js"
     },
     {
@@ -86,7 +86,7 @@
       "featured": false,
       "rotate": true,
       "repo": "antling-hollow",
-      "version": "0.2.000"
+      "version": "0.9.000"
     },
     {
       "id": "buttonbrook",
@@ -106,7 +106,7 @@
       ],
       "featured": false,
       "repo": "buttonbrook",
-      "version": "0.1.000"
+      "version": "0.2.000"
     },
     {
       "id": "skyloam",
@@ -243,13 +243,13 @@
       ],
       "featured": false,
       "repo": "neon-autofire",
-      "version": "2.0.000"
+      "version": "2.1.000"
     },
     {
       "id": "ironvale",
       "title": "Ironvale",
       "subtitle": "Run. Jump. Slash. Climb.",
-      "description": "Pixel-art action platformer. Lead a young knight across sea cliffs, caves and a ruined watchtower. Roll past guards, outsmart archers and wolves, find the secrets, then spend your XP at the forge between stages.",
+      "description": "A bright storybook adventure with real sword fights. Lead a brave knight through four lands full of cheeky goblins, secrets, springs, gears and crystal lifts. Face the Thunder Ram, the Marsh Dragon, the Storm Griffin and the Goblin King, and collect twelve relics.",
       "url": "https://jmitchell238.github.io/ironvale/",
       "cover": "art/covers/ironvale.jpg",
       "featuredDesktop": "art/featured/ironvale-desktop.jpg",
@@ -263,7 +263,7 @@
       ],
       "featured": false,
       "repo": "ironvale",
-      "version": "2.5.000"
+      "version": "2.8.000"
     },
     {
       "id": "bottle-sort",
@@ -283,7 +283,7 @@
       ],
       "featured": false,
       "repo": "bottle-sort",
-      "version": "1.4.000"
+      "version": "1.5.000"
     },
     {
       "id": "maze-adventure",
@@ -423,7 +423,7 @@
       ],
       "featured": false,
       "repo": "shape-train",
-      "version": "1.1.000"
+      "version": "1.2.000"
     },
     {
       "id": "dress-up-dino",
@@ -523,7 +523,7 @@
       ],
       "featured": false,
       "repo": "dress-up-mermaid",
-      "version": "1.1.001"
+      "version": "1.2.000"
     },
     {
       "id": "red-panda-adventure",
