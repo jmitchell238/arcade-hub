@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.087"
+    "appVersion": "1.1.088"
   },
   "games": [
     {
@@ -248,11 +248,12 @@
       "id": "ironvale",
       "title": "Ironvale",
       "subtitle": "Run. Jump. Slash. Climb.",
-      "description": "Pixel-art action platformer. Lead a young knight across sea cliffs, cutting through skeletons, ghosts and wolves, then spend your XP at the forge between stages.",
+      "description": "Pixel-art action platformer. Lead a young knight across sea cliffs, caves and a ruined watchtower. Roll past guards, outsmart archers and wolves, find the secrets, then spend your XP at the forge between stages.",
       "url": "https://jmitchell238.github.io/ironvale/",
       "cover": "art/covers/ironvale.jpg",
       "featuredDesktop": "art/featured/ironvale-desktop.jpg",
       "featuredMobile": "art/featured/ironvale-mobile.jpg",
+      "wideArtHasName": true,
       "accent": "#c9a227",
       "tags": [
         "Platformer",
@@ -261,7 +262,7 @@
       ],
       "featured": false,
       "repo": "ironvale",
-      "version": "2.2.002"
+      "version": "2.5.000"
     },
     {
       "id": "bottle-sort",
@@ -521,7 +522,7 @@
       ],
       "featured": false,
       "repo": "dress-up-mermaid",
-      "version": "1.1.000"
+      "version": "1.1.001"
     },
     {
       "id": "red-panda-adventure",
