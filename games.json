@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.086"
+    "appVersion": "1.1.087"
   },
   "games": [
     {
@@ -507,11 +507,12 @@
       "id": "dress-up-mermaid",
       "title": "Mermaid Dress-Up",
       "subtitle": "Tap \u00b7 sparkle \u00b7 splash",
-      "description": "Dress a beautiful mermaid with illustrated looks, crowns, gems, and underwater scenes. Save favorite outfits and show off with bubbles. Creative free play for ages 4\u20136 \u2014 no fail screens.",
+      "description": "Dress 27 mermaids in crowns, necklaces and things to hold, pick a sea friend and an underwater scene, then show off with bubbles. Save favorite outfits or play Match Me. Creative free play for ages 4\u20136 \u2014 no fail screens.",
       "url": "https://jmitchell238.github.io/dress-up-mermaid/",
       "cover": "art/covers/dress-up-mermaid.jpg",
       "featuredDesktop": "art/featured/dress-up-mermaid-desktop.jpg",
       "featuredMobile": "art/featured/dress-up-mermaid-mobile.jpg",
+      "wideArtHasName": true,
       "accent": "#4fc3f7",
       "tags": [
         "Kids",
@@ -520,7 +521,7 @@
       ],
       "featured": false,
       "repo": "dress-up-mermaid",
-      "version": "1.0.015"
+      "version": "1.1.000"
     },
     {
       "id": "red-panda-adventure",
