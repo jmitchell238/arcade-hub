@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.088"
+    "appVersion": "1.1.089"
   },
   "games": [
     {
@@ -228,12 +228,13 @@
     {
       "id": "neon-autofire",
       "title": "Neon Autofire",
-      "subtitle": "Run. Jump. Auto-blast. Survive.",
-      "description": "Side-scrolling platformer shooter inspired by Mr. Autofire. Pixel-art cyberpunk cyborg hero (CraftPix), run and jump through a neon city, auto-fire on punks and yakuza thugs, level up, and survive the swarm.",
+      "subtitle": "Run. Dash. Let your drones blast.",
+      "description": "Run, jump and dash through a neon city while your hovering gun drones shoot for you. Dodge twelve kinds of robots, pick your guns and upgrades, and take on The Crusher. First district now open, more on the way.",
       "url": "https://jmitchell238.github.io/neon-autofire/",
       "cover": "art/covers/neon-autofire.jpg",
       "featuredDesktop": "art/featured/neon-autofire-desktop.jpg",
       "featuredMobile": "art/featured/neon-autofire-mobile.jpg",
+      "wideArtHasName": true,
       "accent": "#ff4fd8",
       "tags": [
         "Shooter",
@@ -242,7 +243,7 @@
       ],
       "featured": false,
       "repo": "neon-autofire",
-      "version": "1.3.002"
+      "version": "2.0.000"
     },
     {
       "id": "ironvale",
