@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.091"
+    "appVersion": "1.1.092"
   },
   "games": [
     {
@@ -528,11 +528,12 @@
     {
       "id": "red-panda-adventure",
       "title": "Red Panda Adventure",
-      "subtitle": "Walk · jump · sniff",
-      "description": "Play as a lost red panda exploring a meadow. Walk, jump, and sniff around. Early playable spike for iPad and desktop — no ads, no timers, nothing scary.",
+      "subtitle": "Explore · heal · make friends",
+      "description": "Play as a fluffy red panda in a big 3D meadow. Wake a little fairy, then sniff out what the flowers, the pond and the sleepy old tree need to bloom again. Hunt for bamboo treats and lead the lost ducklings home. This is the first part of the story, and it saves as you go. No ads, no timers, nothing scary.",
       "url": "https://jmitchell238.github.io/red-panda-adventure/",
       "cover": "art/covers/red-panda-adventure.jpg",
       "featuredDesktop": "art/featured/red-panda-adventure-desktop.jpg",
+      "wideArtHasName": true,
       "featuredMobile": "art/featured/red-panda-adventure-mobile.jpg",
       "accent": "#c9653a",
       "tags": [
@@ -542,7 +543,7 @@
       ],
       "featured": false,
       "repo": "red-panda-adventure",
-      "version": "0.1.001"
+      "version": "0.2.000"
     }
   ]
 }
