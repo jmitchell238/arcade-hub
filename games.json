@@ -3,7 +3,7 @@
   "hub": {
     "name": "Arcade Hub",
     "tagline": "All your games. One place.",
-    "appVersion": "1.1.092"
+    "appVersion": "1.1.093"
   },
   "games": [
     {
@@ -263,7 +263,7 @@
       ],
       "featured": false,
       "repo": "ironvale",
-      "version": "2.8.000"
+      "version": "2.9.000"
     },
     {
       "id": "bottle-sort",
